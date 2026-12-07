@@ -67,7 +67,7 @@ body.open .drawer{transform:none}
 </style>
 </head>
 <body>
-<div class="preview">PREVIEW - sample prices, not live. Real orders are not taken on this page yet.</div>
+<div class="preview">PREVIEW - not live. Items are being added.</div>
 <header>
   <a href="/"><img src="/images/dean-diy-sign-guy-cowboy-hat-sign-420.webp" alt="DIY Sign Guy"></a>
   <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <span class="n" id="count">0</span></button>
@@ -105,7 +105,8 @@ body.open .drawer{transform:none}
   function load(){try{cart=JSON.parse(localStorage.getItem('dsg_cart')||'{}')||{}}catch(e){cart={}}}
   function save(){try{localStorage.setItem('dsg_cart',JSON.stringify(cart))}catch(e){}}
   function shipping(){ // mirrors shipping_total() in catalog.php; the server has the final say
-    var r=[];Object.keys(cart).forEach(function(id){for(var i=0;i<cart[id];i++)r.push(byId[id].ship)});
+    var kit=Object.keys(cart).some(function(id){return byId[id].kit}),r=[];
+    Object.keys(cart).forEach(function(id){if(kit&&!byId[id].kit)return;for(var i=0;i<cart[id];i++)r.push(byId[id].ship)});
     if(!r.length)return 0;r.sort(function(a,b){return b-a});
     return r.shift()+r.reduce(function(s,x){return s+Math.ceil(x/2)},0);
   }
@@ -121,7 +122,7 @@ body.open .drawer{transform:none}
       el.innerHTML='<img loading="lazy" alt=""><div class="body"><h3></h3><p></p><div class="price"></div><button class="add">Add to Cart</button></div>';
       el.querySelector('img').src='/images/'+p.img;el.querySelector('img').alt=p.name;
       el.querySelector('h3').textContent=p.name;el.querySelector('p').textContent=p.desc;
-      el.querySelector('.price').innerHTML=money(p.price)+'<small>+ '+money(p.ship)+' shipping</small>';
+      el.querySelector('.price').innerHTML=money(p.price)+'<small>'+(p.kit?'+ '+money(p.ship)+' shipping':'Ships free with any sign kit')+'</small>';
       var b=el.querySelector('.add');b.onclick=function(){cart[p.id]=(cart[p.id]||0)+1;save();drawCart();
         b.textContent='Added';b.classList.add('done');setTimeout(function(){b.textContent='Add to Cart';b.classList.remove('done')},1200)};
       $('grid').appendChild(el)});
@@ -160,6 +161,7 @@ body.open .drawer{transform:none}
   };
   fetch('catalog.php').then(function(r){return r.json()}).then(function(d){
     catalog=d;d.forEach(function(p){byId[p.id]=p});load();drawCats();drawGrid();drawCart();
+    if(!d.length)$('grid').innerHTML='<p class="empty">Items coming soon.</p>';
     if(location.hash==='#cart')open();
   });
 })();
