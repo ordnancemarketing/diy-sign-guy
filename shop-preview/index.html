@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shop - DIY Sign Guy (preview)</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+@font-face{font-family:'Inter';font-display:swap;font-weight:100 900;src:url(/fonts/inter-var-latin.woff2) format('woff2');}
+@font-face{font-family:'Barlow Condensed';font-display:swap;font-weight:700;src:url(/fonts/barlow-condensed-700-latin.woff2) format('woff2');}
+:root{--black:#080808;--panel:#111317;--line:#262a31;--text:#e6ebf2;--muted:#9aa6b5;--blue:#2f95ff;--blue-deep:#1673e6;--gold:#ffc24d;--orange:#ff9130;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--text);font:16px/1.5 'Inter',system-ui,sans-serif;}
+a{color:var(--blue)}
+.preview{background:var(--gold);color:#111;text-align:center;font-weight:700;font-size:.85rem;padding:6px 10px;}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;background:rgba(8,8,8,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);}
+header img{height:46px;width:auto;display:block}
+.cartbtn{display:flex;align-items:center;gap:8px;background:linear-gradient(160deg,var(--blue),var(--blue-deep));color:#fff;border:0;border-radius:999px;padding:10px 18px;font:700 1rem 'Inter',sans-serif;cursor:pointer;}
+.cartbtn .n{background:#fff;color:var(--blue-deep);border-radius:999px;min-width:24px;padding:0 7px;font-size:.85rem;line-height:24px;text-align:center;}
+main{max-width:1180px;margin:0 auto;padding:28px 22px 80px;}
+h1,h2,h3{font-family:'Barlow Condensed','Inter',sans-serif;font-weight:700;letter-spacing:.01em;margin:0;}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);text-transform:uppercase;}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);margin:6px 0 24px;max-width:640px}
+.layout{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
+.cats{position:sticky;top:96px;display:grid;gap:6px}
+.cats button{text-align:left;background:none;border:1px solid transparent;color:var(--text);padding:9px 12px;border-radius:10px;font:600 .95rem 'Inter',sans-serif;cursor:pointer}
+.cats button.on,.cats button:hover{border-color:var(--line);background:var(--panel);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#000;display:block}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:1.35rem;line-height:1.15}
+.card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+.price{font:700 1.5rem 'Barlow Condensed',sans-serif;color:#fff}
+.price small{font:500 .8rem 'Inter',sans-serif;color:var(--muted);margin-left:6px}
+.add{background:linear-gradient(160deg,var(--blue),var(--blue-deep));color:#fff;border:0;border-radius:10px;padding:11px;font:700 .95rem 'Inter',sans-serif;cursor:pointer}
+.add.done{background:#1f8a4c}
+/* cart drawer */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.2s;z-index:9}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--panel);border-left:1px solid var(--line);transform:translateX(100%);transition:.25s;z-index:10;display:flex;flex-direction:column}
+body.open .shade{opacity:1;pointer-events:auto}
+body.open .drawer{transform:none}
+.drawer header{position:static;background:none}
+.drawer h2{font-size:1.8rem;text-transform:uppercase}
+.x{background:none;border:0;color:var(--muted);font-size:1.8rem;cursor:pointer}
+.items{flex:1;overflow:auto;padding:6px 22px;display:grid;gap:14px;align-content:start}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
+.line img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.line .nm{font-weight:600;font-size:.92rem;line-height:1.3}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#0b0c0f;color:#fff;cursor:pointer}
+.rm{background:none;border:0;color:var(--muted);font-size:.8rem;cursor:pointer;text-decoration:underline;margin-left:6px}
+.foot{padding:18px 22px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
+.row{display:flex;justify-content:space-between}
+.row.total{font:700 1.4rem 'Barlow Condensed',sans-serif;color:#fff}
+.foot label{font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+.foot select{background:#0b0c0f;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font:500 1rem 'Inter',sans-serif}
+.go{background:linear-gradient(160deg,var(--blue),var(--blue-deep));color:#fff;border:0;border-radius:12px;padding:15px;font:800 1.05rem 'Inter',sans-serif;cursor:pointer;text-transform:uppercase;letter-spacing:.04em}
+.go:disabled{opacity:.5;cursor:default}
+.msg{color:#ff8a8a;font-size:.88rem;min-height:1em;margin:0}
+.secure{text-align:center;font-size:.8rem;color:var(--muted);margin:0}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.cats{position:static;display:flex;overflow:auto}.cats button{white-space:nowrap}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}header img{height:38px}}
+</style>
+</head>
+<body>
+<div class="preview">PREVIEW - sample prices, not live. Real orders are not taken on this page yet.</div>
+<header>
+  <a href="/"><img src="/images/dean-diy-sign-guy-cowboy-hat-sign-420.webp" alt="DIY Sign Guy"></a>
+  <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <span class="n" id="count">0</span></button>
+</header>
+<main>
+  <h1>Shop <span>DIY Sign Guy</span></h1>
+  <p class="sub">Pick what you need, add it to your cart and check out securely. Flat-rate shipping, shown before you pay.</p>
+  <div class="layout">
+    <nav class="cats" id="cats" aria-label="Categories"></nav>
+    <section class="grid" id="grid" aria-live="polite"></section>
+  </div>
+</main>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="cart" aria-label="Cart">
+  <header><h2>Your Cart</h2><button class="x" id="closeCart" aria-label="Close cart">&times;</button></header>
+  <div class="items" id="items"></div>
+  <div class="foot">
+    <div class="row"><span>Items</span><span id="sub">$0</span></div>
+    <div class="row"><span>Flat-rate shipping</span><span id="ship">$0</span></div>
+    <div class="row total"><span>Total</span><span id="tot">$0</span></div>
+    <label>Ship to state
+      <select id="state"><option value="">Pick a state</option></select>
+    </label>
+    <button class="go" id="go" disabled>Checkout</button>
+    <p class="msg" id="msg"></p>
+    <p class="secure">Secure checkout by Stripe. Card, Apple Pay and Google Pay.</p>
+  </div>
+</aside>
+<script>
+(function(){
+  var STATES=['AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY']; // MO left out on purpose
+  var catalog=[],byId={},cart={},cat='All';
+  var $=function(id){return document.getElementById(id)};
+  var money=function(n){return '$'+n.toLocaleString('en-US')};
+  function load(){try{cart=JSON.parse(localStorage.getItem('dsg_cart')||'{}')||{}}catch(e){cart={}}}
+  function save(){try{localStorage.setItem('dsg_cart',JSON.stringify(cart))}catch(e){}}
+  function shipping(){ // mirrors shipping_total() in catalog.php; the server has the final say
+    var r=[];Object.keys(cart).forEach(function(id){for(var i=0;i<cart[id];i++)r.push(byId[id].ship)});
+    if(!r.length)return 0;r.sort(function(a,b){return b-a});
+    return r.shift()+r.reduce(function(s,x){return s+Math.ceil(x/2)},0);
+  }
+  function drawCats(){
+    var cats=['All'];catalog.forEach(function(p){if(cats.indexOf(p.cat)<0)cats.push(p.cat)});
+    $('cats').innerHTML='';cats.forEach(function(c){var b=document.createElement('button');b.textContent=c;if(c===cat)b.className='on';
+      b.onclick=function(){cat=c;drawCats();drawGrid()};$('cats').appendChild(b)});
+  }
+  function drawGrid(){
+    $('grid').innerHTML='';
+    catalog.filter(function(p){return cat==='All'||p.cat===cat}).forEach(function(p){
+      var el=document.createElement('article');el.className='card';
+      el.innerHTML='<img loading="lazy" alt=""><div class="body"><h3></h3><p></p><div class="price"></div><button class="add">Add to Cart</button></div>';
+      el.querySelector('img').src='/images/'+p.img;el.querySelector('img').alt=p.name;
+      el.querySelector('h3').textContent=p.name;el.querySelector('p').textContent=p.desc;
+      el.querySelector('.price').innerHTML=money(p.price)+'<small>+ '+money(p.ship)+' shipping</small>';
+      var b=el.querySelector('.add');b.onclick=function(){cart[p.id]=(cart[p.id]||0)+1;save();drawCart();
+        b.textContent='Added';b.classList.add('done');setTimeout(function(){b.textContent='Add to Cart';b.classList.remove('done')},1200)};
+      $('grid').appendChild(el)});
+  }
+  function drawCart(){
+    Object.keys(cart).forEach(function(id){if(!byId[id]||cart[id]<1)delete cart[id]});
+    var n=0,sub=0;$('items').innerHTML='';
+    Object.keys(cart).forEach(function(id){var p=byId[id],q=cart[id];n+=q;sub+=p.price*q;
+      var el=document.createElement('div');el.className='line';
+      el.innerHTML='<img alt=""><div><div class="nm"></div><div class="qty"><button aria-label="Less">-</button><span></span><button aria-label="More">+</button><button class="rm">Remove</button></div></div><strong></strong>';
+      el.querySelector('img').src='/images/'+p.img;el.querySelector('.nm').textContent=p.name;
+      el.querySelector('.qty span').textContent=q;el.querySelector('strong').textContent=money(p.price*q);
+      var bs=el.querySelectorAll('.qty button');
+      bs[0].onclick=function(){cart[id]--;save();drawCart()};
+      bs[1].onclick=function(){cart[id]=Math.min(cart[id]+1,20);save();drawCart()};
+      bs[2].onclick=function(){delete cart[id];save();drawCart()};
+      $('items').appendChild(el)});
+    if(!n)$('items').innerHTML='<p class="empty">Your cart is empty.</p>';
+    var sh=shipping();
+    $('count').textContent=n;$('sub').textContent=money(sub);$('ship').textContent=money(sh);$('tot').textContent=money(sub+sh);
+    $('go').disabled=!n||!$('state').value;
+  }
+  function open(){document.body.classList.add('open')}
+  function close(){document.body.classList.remove('open')}
+  $('openCart').onclick=open;$('closeCart').onclick=close;$('shade').onclick=close;
+  STATES.forEach(function(s){var o=document.createElement('option');o.value=o.textContent=s;$('state').appendChild(o)});
+  $('state').onchange=function(){$('msg').textContent='';drawCart()};
+  $('go').onclick=function(){
+    var go=$('go');go.disabled=true;go.textContent='Starting secure checkout...';$('msg').textContent='';
+    fetch('checkout.php',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({state:$('state').value,items:Object.keys(cart).map(function(id){return{id:id,qty:cart[id]}})})})
+    .then(function(r){return r.json()}).then(function(d){
+      if(d.url){window.location=d.url;return}
+      $('msg').textContent=d.error||'Checkout could not start.';go.textContent='Checkout';go.disabled=false})
+    .catch(function(){$('msg').textContent='Checkout could not start. Please try again.';go.textContent='Checkout';go.disabled=false});
+  };
+  fetch('catalog.php').then(function(r){return r.json()}).then(function(d){
+    catalog=d;d.forEach(function(p){byId[p.id]=p});load();drawCats();drawGrid();drawCart();
+    if(location.hash==='#cart')open();
+  });
+})();
+</script>
+</body>
+</html>
