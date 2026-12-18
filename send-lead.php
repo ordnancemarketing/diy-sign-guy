@@ -212,6 +212,16 @@ $encSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 if (!send_mail(TO, $encSubject, $body, 'DIY Sign Guy Website', $headers)) {
     fail(500, 'Our mail server had a problem sending your message.');
 }
+// Every lead also goes into ACTIVE CUSTOMERS on Dean's Command Center (ordnancemarketing.com), marked NEW.
+// Same hosting account; if the hook is missing or fails, nothing changes for the customer.
+$hook = dirname(__DIR__, 2) . '/ordnancemarketing.com/public_html/diy-office/lead-hook.php';
+if (is_file($hook)) {
+    @include_once $hook;
+    if (function_exists('ord_lead_in')) {
+        $kind = $mode ? (((string)($_POST['_form'] ?? '')) === 'order' ? 'order' : 'agreement') : ($isGeneral ? 'question' : 'lead');
+        ord_lead_in('diy', $_POST, $kind);
+    }
+}
 // Plain-text confirmation to the submitter (fixed text only; nothing from the form is echoed back).
 if ($mode && $replyTo !== '') {
     @send_mail($replyTo, '=?UTF-8?B?' . base64_encode('We received your ' . ($_POST['_form'] === 'order' ? 'order details' : 'signed agreement') . ' - DIY Sign Guy') . '?=',
